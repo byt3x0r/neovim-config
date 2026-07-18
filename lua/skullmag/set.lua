@@ -51,7 +51,8 @@ local function set_cursor_highlight()
 end
 
 local function set_pitch_black_background()
-  local black = "#000000"
+  -- local black = "#000000"
+  local black = "#141414"
   local highlight_groups = {
     "Normal",
     "NormalNC",
