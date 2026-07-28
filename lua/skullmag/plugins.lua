@@ -5,6 +5,7 @@ return {
       priority = 1000,
       config = function()
           vim.cmd.colorscheme("gruber-darker")
+          -- vim.cmd.colorscheme("retrobox")
 
           -- Disable italics
           vim.cmd([[

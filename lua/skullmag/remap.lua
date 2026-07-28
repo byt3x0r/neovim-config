@@ -3,18 +3,28 @@ vim.keymap.set("n", "<leader>e", vim.cmd.Ex)
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
 
+-- While lines are selected, use j/k repeatedly to move them down/up.
+vim.keymap.set("v", "j", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
+vim.keymap.set("v", "k", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
+
 vim.keymap.set("n", "J", "mzJ`z")
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
 vim.keymap.set("n", "<C-u>", "<C-u>zz")
 vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "N", "Nzzzv")
 
--- greatest remap ever
-vim.keymap.set("x", "<leader>p", [["_dP]])
+-- Previous copy/paste mappings (kept for reference).
+-- vim.keymap.set("x", "<leader>p", [["_dP]])
+-- vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]])
+-- vim.keymap.set("n", "<leader>Y", [["+Y]])
 
--- next greatest remap ever : asbjornHaland
-vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]])
-vim.keymap.set("n", "<leader>Y", [["+Y]])
+-- Copy to the system clipboard with y (including yy and y{motion}).
+vim.keymap.set({ "n", "v" }, "y", [["+y]], { desc = "Copy to clipboard" })
+
+-- Paste from the system clipboard. Visual paste discards the replaced text so
+-- it cannot overwrite the clipboard, allowing the same text to be pasted again.
+vim.keymap.set("n", "p", [["+p]], { desc = "Paste from clipboard" })
+vim.keymap.set("v", "p", [["_d"+P]], { desc = "Replace selection from clipboard" })
 
 vim.keymap.set({ "n", "v" }, "<leader>d", [["_d]])
 
@@ -46,6 +56,11 @@ vim.keymap.set("n", "<leader>vh", "<cmd>split<CR>")
 
 -- open terminal in a bottom horizontal split
 vim.keymap.set("n", "<leader>t", "<cmd>botright split | terminal<CR>")
+
+-- Terminal-mode navigation: leave terminal input with Esc, or return to the
+-- editor above directly with <leader>k.
+vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], { desc = "Leave terminal input mode" })
+vim.keymap.set("t", "<leader>k", [[<C-\><C-n><C-w>k]], { desc = "Focus split above terminal" })
 
 vim.keymap.set("n", "<leader>h", "<C-w>h") -- Move to left split
 vim.keymap.set("n", "<leader>j", "<C-w>j") -- Move to below split
