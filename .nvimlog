@@ -8,3 +8,4 @@ WRN 2026-07-28T21:47:53.347 ?.59       server_start:199: Failed to start server:
 WRN 2026-07-28T21:48:35.215 ?.59       server_start:199: Failed to start server: operation not permitted: /run/user/1000/nvim.59.0
 WRN 2026-07-28T21:49:50.813 ?.59       server_start:199: Failed to start server: operation not permitted: /run/user/1000/nvim.59.0
 WRN 2026-07-28T23:25:07.834 ?.3        server_start:199: Failed to start server: operation not permitted: /run/user/1000/nvim.3.0
+WRN 2026-07-30T00:05:01.880 ?.3        server_start:199: Failed to start server: operation not permitted: /run/user/1000/nvim.3.0

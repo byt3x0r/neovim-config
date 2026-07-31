@@ -3,9 +3,9 @@ vim.keymap.set("n", "<leader>e", vim.cmd.Ex)
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
 
--- While lines are selected, use j/k repeatedly to move them down/up.
-vim.keymap.set("v", "j", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
-vim.keymap.set("v", "k", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
+-- While lines are selected, use J/K repeatedly to move them down/up.
+vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
+vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 
 vim.keymap.set("n", "J", "mzJ`z")
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
@@ -25,6 +25,11 @@ vim.keymap.set({ "n", "v" }, "y", [["+y]], { desc = "Copy to clipboard" })
 -- it cannot overwrite the clipboard, allowing the same text to be pasted again.
 vim.keymap.set("n", "p", [["+p]], { desc = "Paste from clipboard" })
 vim.keymap.set("v", "p", [["_d"+P]], { desc = "Replace selection from clipboard" })
+
+-- Treat standard deletes as cuts: x, d{motion}, dd, and Visual deletes all
+-- replace the system clipboard with the deleted text.
+vim.keymap.set({ "n", "v" }, "d", [["+d]], { desc = "Cut to clipboard" })
+vim.keymap.set({ "n", "v" }, "x", [["+x]], { desc = "Cut to clipboard" })
 
 vim.keymap.set({ "n", "v" }, "<leader>d", [["_d]])
 
