@@ -83,6 +83,4 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 vim.opt.background = "dark"
--- vim.cmd.colorscheme("default")
-set_cursor_highlight()
-set_pitch_black_background()
+-- set_cursor_highlight()
