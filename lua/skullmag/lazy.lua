@@ -1,6 +1,7 @@
 local uv = vim.uv or vim.loop
 local default_lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-local fallback_lazypath = (vim.env.HOME or "") .. "/.local/share/nvim/lazy/lazy.nvim"
+local fallback_data_path = (vim.env.HOME or vim.fn.expand("~")) .. "/.local/share/nvim"
+local fallback_lazypath = fallback_data_path .. "/lazy/lazy.nvim"
 local lazypath = default_lazypath
 
 if not uv.fs_stat(lazypath) and uv.fs_stat(fallback_lazypath) then
@@ -29,6 +30,10 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup("skullmag.plugins", {
+  -- Keep the plugin root next to the lazy.nvim checkout. This also makes the
+  -- existing HOME-based fallback work when an editor sandbox exposes a
+  -- read-only stdpath(data).
+  root = vim.fn.fnamemodify(lazypath, ":h"),
   change_detection = {
     notify = false,
   },

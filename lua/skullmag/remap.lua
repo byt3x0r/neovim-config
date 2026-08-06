@@ -60,11 +60,7 @@ vim.keymap.set("n", "<leader>vs", "<cmd>vsplit<CR>")
 vim.keymap.set("n", "<leader>vh", "<cmd>split<CR>")
 
 -- open terminal in a bottom horizontal split
-vim.keymap.set("n", "<leader>tv", "<cmd>botright split | terminal<CR>")
-
--- open terminal in a bottom vertical split
--- vim.keymap.set("n", "<leader>th", "<cmd>vsplit | terminal<CR>")
-vim.keymap.set("n", "<leader>th", "<cmd>rightbelow vsplit | terminal<CR>")
+vim.keymap.set("n", "<leader>t", "<cmd>botright split | terminal<CR>")
 
 -- Terminal-mode navigation: leave terminal input with Esc, or return to the
 -- editor above directly with <leader>k.
