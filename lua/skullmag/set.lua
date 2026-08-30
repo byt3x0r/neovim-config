@@ -1,8 +1,8 @@
 vim.opt.guicursor = table.concat({
   "n-v-c:block-Cursor",
   "i-ci-ve:block-Cursor",
-  "r-cr:hor20-Cursor",
-  "o:hor50-Cursor",
+  "r-cr:block-Cursor",
+  "o:block-Cursor",
 }, ",")
 
 vim.opt.nu = true
