@@ -1,20 +1,10 @@
 return {
   {
-    "ellisonleao/gruvbox.nvim",
+    "sheerun/vim-wombat-scheme",
     lazy = false,
     priority = 1000,
     config = function()
-      vim.cmd.colorscheme("gruvbox")
-
-      -- Disable italics while preserving the existing theme choice.
-      vim.cmd([[
-        highlight Comment gui=NONE cterm=NONE
-        highlight Keyword gui=NONE cterm=NONE
-        highlight Function gui=NONE cterm=NONE
-        highlight Type gui=NONE cterm=NONE
-        highlight String gui=NONE cterm=NONE
-        highlight Identifier gui=NONE cterm=NONE
-      ]])
+      vim.cmd.colorscheme("wombat")
     end,
   },
   {

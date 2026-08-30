@@ -38,49 +38,8 @@ vim.opt.completeopt = { "menu", "menuone", "noselect" }
 
 vim.opt.colorcolumn = "120"
 
-local function set_cursor_highlight()
-  vim.api.nvim_set_hl(0, "Cursor", {
-    fg = "#101010",
-    -- bg = "#696969",
-    bg = "#FFFFFF",
-    -- blend = 70,
-    nocombine = true,
-  })
-  vim.api.nvim_set_hl(0, "lCursor", { link = "Cursor" })
-  vim.api.nvim_set_hl(0, "CursorIM", { link = "Cursor" })
-end
-
-local function set_pitch_black_background()
-  local black = "#000000"
-  -- local black = "#141414"
-  local highlight_groups = {
-    "Normal",
-    "NormalNC",
-    "SignColumn",
-    "FoldColumn",
-    "EndOfBuffer",
-    "NormalFloat",
-    "FloatBorder",
-    "Pmenu",
-  }
-
-  for _, group in ipairs(highlight_groups) do
-    vim.api.nvim_set_hl(0, group, { bg = black })
-  end
-end
-
-vim.api.nvim_create_autocmd("ColorScheme", {
-  callback = function()
-    set_cursor_highlight()
-    set_pitch_black_background()
-  end,
-})
-
 vim.api.nvim_create_autocmd("FileType", {
   callback = function()
     vim.opt_local.formatoptions:remove("o")
   end,
 })
-
-vim.opt.background = "dark"
--- set_cursor_highlight()
