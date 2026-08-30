@@ -3,7 +3,6 @@ vim.opt.guicursor = table.concat({
   "i-ci-ve:block-Cursor",
   "r-cr:hor20-Cursor",
   "o:hor50-Cursor",
-  -- "a:blinkwait700-blinkoff400-blinkon250",
 }, ",")
 
 vim.opt.nu = true
