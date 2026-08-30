@@ -1,12 +1,32 @@
 return {
   {
-    "ellisonleao/gruvbox.nvim",
+    "blazkowolf/gruber-darker.nvim",
     lazy = false,
     priority = 1000,
+    opts = {
+      italic = {
+        strings = false,
+        comments = false,
+        operators = false,
+        folds = false,
+      },
+    },
     config = function()
-      vim.cmd.colorscheme("gruvbox")
+      vim.cmd.colorscheme("gruber-darker")
 
-      -- Disable italics while preserving the existing theme choice.
+      -- Keep Gruber Darker's syntax colors, but use a true black editor background.
+      vim.cmd([[
+        highlight Normal guibg=#000000 ctermbg=0
+        highlight NormalNC guibg=#000000 ctermbg=0
+        highlight NormalFloat guibg=#000000 ctermbg=0
+        highlight FloatBorder guibg=#000000 ctermbg=0
+        highlight SignColumn guibg=#000000 ctermbg=0
+        highlight FoldColumn guibg=#000000 ctermbg=0
+        highlight EndOfBuffer guibg=#000000 ctermbg=0
+        highlight MsgArea guibg=#000000 ctermbg=0
+      ]])
+
+      -- Disable italics while preserving Gruber Darker's colors.
       vim.cmd([[
         highlight Comment gui=NONE cterm=NONE
         highlight Keyword gui=NONE cterm=NONE
